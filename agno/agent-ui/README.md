@@ -53,7 +53,7 @@ npx create-agent-ui@latest
     pnpm dev
     ```
 
-4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:8340](http://localhost:8340) with your browser to see the result.
 
 ## Connecting to an Agent Backend
 

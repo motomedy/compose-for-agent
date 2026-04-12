@@ -61,7 +61,7 @@ of a more powerful GPU on the remote instance:
 docker compose -f compose.yaml -f compose.offload.yaml up --build
 ```
 
-That's all! The agents will spin up automatically. Open **<http://localhost:3000>** in your browser to
+That's all! The agents will spin up automatically. Open **<http://localhost:8340>** in your browser to
 interact with the multi-agent system.
 
 # 🧠 Inference Options

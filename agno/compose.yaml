@@ -5,7 +5,7 @@ services:
     build:
       context: agent
     ports:
-      - 7777:7777
+      - 8340:8340
     environment:
       # point agents at the MCP gateway
       - MCPGATEWAY_URL=http://mcp-gateway:8811
@@ -24,9 +24,9 @@ services:
     build:
       context: agent-ui
     ports:
-      - 3000:3000
+      - 8340:8340
     environment:
-      - AGENTS_URL=http://localhost:7777
+      - AGENTS_URL=http://localhost:8340
     depends_on:
       - agents
 
