@@ -84,8 +84,7 @@ from ...tools import create_mcp_toolsets
 tools = create_mcp_toolsets(tools_cfg=["mcp/mongodb:find", "mcp/mongodb:count"])
 
 customer_feedback_agent = Agent(
-    # Using local model runner with MODEL_RUNNER_URL
-    model=LiteLlm(model=f"openai/{os.environ.get('MODEL_RUNNER_MODEL')}", api_base=f"{os.environ.get('MODEL_RUNNER_URL')}"),
+    model=LiteLlm(model=os.environ.get('AI_DEFAULT_MODEL', 'qwen3:1.7b'), api_base=os.environ.get('OLLAMA_BASE_URL', 'http://localhost:11434')),
     name="customer_feedback_agent",
     instruction=prompt.PROMPT,
     tools=tools, # type: ignore

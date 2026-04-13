@@ -25,8 +25,7 @@ from .tools import create_mcp_toolsets
 tools = create_mcp_toolsets(tools_cfg=["mcp/duckduckgo:search"])
 
 critic_agent = Agent(
-    # OPENAI_MODEL_NAME is set by entrypoint.sh with the model name
-    model=LiteLlm(model=os.environ.get("OPENAI_MODEL_NAME", "")),
+    model=LiteLlm(model=os.environ.get("AI_DEFAULT_MODEL", "qwen3:1.7b")),
     name="critic_agent",
     instruction=prompt.CRITIC_PROMPT,
     tools=tools,  # type: ignore

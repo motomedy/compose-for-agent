@@ -5,9 +5,8 @@ from google.adk.models.lite_llm import LiteLlm
 
 cerebras_agent = Agent(
     model=LiteLlm(
-        model=f"openai/{os.environ.get('CEREBRAS_CHAT_MODEL')}",
-        api_base=os.environ.get("CEREBRAS_BASE_URL"),
-        api_key=os.environ.get("CEREBRAS_API_KEY"),
+        model=os.environ.get("CEREBRAS_CHAT_MODEL", "qwen3:1.7b"),
+        api_base=os.environ.get("CEREBRAS_BASE_URL", "http://localhost:11434"),
         temperature=0.0,
     ),
     name=os.environ.get("CEREBRAS_AGENT_NAME"),

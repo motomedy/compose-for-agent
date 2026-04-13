@@ -95,8 +95,7 @@ def force_string_content(
 
 
 reviser_agent = Agent(
-    # OPENAI_MODEL_NAME is set by entrypoint.sh with the model name
-    model=LiteLlm(model=os.environ.get("OPENAI_MODEL_NAME", "")),
+    model=LiteLlm(model=os.environ.get("AI_DEFAULT_MODEL", "qwen3:1.7b")),
     name="reviser_agent",
     instruction=prompt.REVISER_PROMPT,
     before_model_callback=force_string_content,

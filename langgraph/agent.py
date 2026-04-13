@@ -7,10 +7,10 @@ from langgraph.prebuilt import create_react_agent
 from mcp import ClientSession
 from mcp.client.sse import sse_client
 
-base_url = os.getenv("OPENAI_API_BASE_URL")
-model = os.getenv("MODEL_NAME")
+base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+model = os.getenv("MODEL_NAME", "qwen3:1.7b")
 mcp_server_url = os.getenv("MCP_SERVER_URL")
-api_key = os.getenv("OPENAI_API_KEY", "does_not_matter")
+api_key = os.getenv("OLLAMA_API_KEY", "does_not_matter")
 
 system_prompt = """
 You are an agent designed to interact with a SQL database.
@@ -52,7 +52,7 @@ async def main():
         raise ValueError("Please set the MCP_SERVER_URL environment variable.")
 
     llm = init_chat_model(
-        model, model_provider="openai", api_key=api_key, base_url=base_url
+        model, model_provider="ollama", api_key=api_key, base_url=base_url
     )
     async with sse_client(
         url=mcp_server_url,

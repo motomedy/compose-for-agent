@@ -3,7 +3,7 @@ import os
 import sys
 
 from agno.agent import Agent
-from agno.models.openai import OpenAIChat
+from agno.models.ollama import OllamaChat
 from agno.playground import Playground, serve_playground_app
 from agno.team import Team
 from agno.tools import Toolkit
@@ -16,7 +16,7 @@ import yaml
 nest_asyncio.apply()
 
 
-def create_model_from_config(entity_data: dict, entity_id: str) -> OpenAIChat:
+def create_model_from_config(entity_data: dict, entity_id: str) -> OllamaChat:
     """Create a model instance from entity configuration data."""
     model = entity_data.get("model", {})
     name = model.get("name")
@@ -31,18 +31,18 @@ def create_model_from_config(entity_data: dict, entity_id: str) -> OpenAIChat:
 
 def create_model(
     model_name: str, provider: str, temperature: float | None
-) -> OpenAIChat:
+) -> OllamaChat:
     """Create a model instance based on the model name and provider."""
     print(
         f"creating model {model_name} with provider {provider} and temperature {temperature}"
     )
-    if provider == "docker":
-        base_url = os.getenv("MODEL_RUNNER_URL")
+    if provider == "docker" or provider == "ollama":
+        base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
         if base_url is None:
             raise ValueError(
-                f"MODEL_RUNNER_URL environment variable not set for {model_name}."
+                f"OLLAMA_BASE_URL environment variable not set for {model_name}."
             )
-        model = OpenAIChat(id=model_name, base_url=base_url, temperature=temperature)
+        model = OllamaChat(id=model_name, base_url=base_url, temperature=temperature)
         model.role_map = {
             "system": "system",
             "user": "user",
@@ -51,13 +51,6 @@ def create_model(
             "model": "assistant",
         }
         return model
-
-    if provider == "openai":
-        if os.environ.get("OPENAI_API_KEY") is None:
-            raise ValueError(
-                "OPENAI_API_KEY environment variable not set for OpenAI model"
-            )
-        return OpenAIChat(model_name, temperature=temperature)
 
     raise ValueError(f"Unknown agent model provider: {provider}")
 

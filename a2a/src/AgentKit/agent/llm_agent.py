@@ -40,20 +40,15 @@ class LlmAgent(Agent):
             )
 
         if not provider:
-            provider = "docker"
+            provider = "ollama"
 
         base_url = None
         api_key: str | None = None
-        if provider == "docker":
+        if provider == "ollama" or provider == "docker":
             api_key = "does_not_matter_but_cannot_be_empty"
-            base_url = os.getenv("MODEL_RUNNER_URL")
+            base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
             if not base_url:
-                raise ValueError("MODEL_RUNNER_URL environment variable is not set")
-            name = "openai/" + name
-        elif provider == "openai":
-            api_key = os.getenv("OPENAI_API_KEY")
-            if not api_key:
-                raise ValueError("OPENAI_API_KEY environment variable is not set")
+                raise ValueError("OLLAMA_BASE_URL environment variable is not set")
         else:
             raise ValueError(f"unknown model provider {provider}")
         return LiteLlm(model=name, api_key=api_key, base_url=base_url)

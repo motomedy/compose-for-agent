@@ -7,9 +7,8 @@ from .sub_agents import bob_agent, cerebras_agent
 
 root_agent = Agent(
     model=LiteLlm(
-        model=f"openai/{os.environ.get('DEVDUCK_CHAT_MODEL')}",
-        api_base=os.environ.get("DEVDUCK_BASE_URL"),
-        api_key="tada",
+        model=os.environ.get("DEVDUCK_CHAT_MODEL", "qwen3:1.7b"),
+        api_base=os.environ.get("DEVDUCK_BASE_URL", "http://localhost:11434"),
         temperature=0.0,
     ),
     name=os.environ.get("DEVDUCK_AGENT_NAME"),
